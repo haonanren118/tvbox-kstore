@@ -47482,3 +47482,62 @@ Generated: download/1/tvbox/source.json (4 alive)
 JSON verified OK: 4 entries, notice 104 chars
 Done in 57.5s
 === END ===
+=== generate.py START ===
+Timestamp: 2026-11-29 23:28:36
+Python 3.11
+Loaded 7 custom sources from custom_sources.json
+Total sources: 20 (built-in: 13, custom: 7)
+Phase 1: China speed test for 20 sources...
+  [CHINA] 杰翔 -> 516ms
+  [CHINA] 王二小 -> 315ms
+  [CHINA_API_ERR] http://feimao.pro -> The read operation timed out
+  [CHINA] 肥猫2 -> N/A (API failed, will use fallback)
+  [CHINA] 肥猫3 -> 305ms
+  [CHINA] 盒子迷 -> 280ms
+  [CHINA] 寳盒 -> 300ms
+  [CHINA] 饭太硬1 -> 21ms
+  [CHINA] 饭太硬2 -> 21ms
+  [CHINA] 饭太硬3 -> 141ms
+  [CHINA] 饭太硬4 -> N/A (API failed, will use fallback)
+  [CHINA] 饭太硬5 -> 401ms
+  [CHINA] 饭太硬6 -> 20ms
+  [CHINA] 饭太硬江苏郑州 -> 306ms
+  [CHINA] 肥猫影视 -> 806ms
+  [CHINA] 肥猫4 -> 821ms
+  [CHINA] 肥猫5 -> 805ms
+  [CHINA] 牛二 -> 298ms
+  [CHINA] 驸马 -> 82ms
+  [CHINA] 高清源 -> 49ms
+  [CHINA] 高清源(Gitee) -> 331ms
+China speed test done: 18/20 sources got CN latency
+Phase 2: content validation for 20 sources...
+  [OK] [200] 杰翔 -> 'https://tv.菜妮丝.top' (151ms, 16013bytes, hash=02fbe463)
+  [FAIL] [URLError] 饭太硬4 -> 'http://fty.xxooo.cf/tv' (171ms)
+  [FAIL] [HTTPError] 寳盒 -> 'https://gh-proxy.com/https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json' (193ms)
+  [OK] [200] 盒子迷 -> 'https://盒子迷.top/禁止贩卖' (341ms, 13291bytes, hash=ea4625ca)
+  [INVALID] [200] 饭太硬1 -> 'http://www.饭太硬.cc/tv' (466ms, 18415bytes, not valid config: '����\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00��\x00�\x00\x06\x06\x06\x06\x06\x06\x06\x07\x07\x06\t \t \t \x0c\x0b\x0b\x0c \x14\x0e\x0f\x0e\x0f\x0e\x14\x1f\x13\x16\x13\x13\x16\x13')
+  [INVALID] [200] 肥猫3 -> 'https://6296.kstore.vip/fm.gif' (482ms, 380035bytes, not valid config: 'GIF89a�\x01\x0e\x01�\x00\x00\x1e\x1a\x16\x13\x10 \x14\x16\x1140<��x"\x1f%��|*+,���(\'\x1b\x1d\x12\x0bS35��t�\x7fq�pdnl')
+  [INVALID] [200] 饭太硬5 -> 'http://fty.888484.xyz/tv' (395ms, 18415bytes, not valid config: '����\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00��\x00�\x00\x06\x06\x06\x06\x06\x06\x06\x07\x07\x06\t \t \t \x0c\x0b\x0b\x0c \x14\x0e\x0f\x0e\x0f\x0e\x14\x1f\x13\x16\x13\x13\x16\x13')
+  [INVALID] [200] 饭太硬2 -> 'http://www.饭太硬.net/tv' (601ms, 18415bytes, not valid config: '����\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00��\x00�\x00\x06\x06\x06\x06\x06\x06\x06\x07\x07\x06\t \t \t \x0c\x0b\x0b\x0c \x14\x0e\x0f\x0e\x0f\x0e\x14\x1f\x13\x16\x13\x13\x16\x13')
+  [INVALID] [200] 饭太硬6 -> 'http://fty.333232.xyz/tv' (486ms, 18415bytes, not valid config: '����\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00��\x00�\x00\x06\x06\x06\x06\x06\x06\x06\x07\x07\x06\t \t \t \x0c\x0b\x0b\x0c \x14\x0e\x0f\x0e\x0f\x0e\x14\x1f\x13\x16\x13\x13\x16\x13')
+  [OK] [200] 牛二 -> 'https://9280.kstore.vip/wex.json' (385ms, 33087bytes, hash=2b6ed72b)
+  [FAIL] [HTTPError] 高清源 -> 'https://cdn.jsdelivr.net/gh/haonanren118/hd-source@main/config.jsdelivr.json' (371ms)
+  [FAIL] [HTTPError] 饭太硬3 -> 'http://www.饭太硬.art/tv' (1114ms)
+  [OK] [200] 王二小 -> 'http://tvbox.王二小放牛娃.top' (1182ms, 33087bytes, hash=2b6ed72b)
+  [FAIL] [HTTPError] 饭太硬江苏郑州 -> 'https://raw.atomgit.com/xxxooo/fan/blobs/cef5f441c422cffe4852e0fc8b102f9be6d2bb2b/in.bmp' (1200ms)
+  [FAIL] [HTTPError] 驸马 -> 'http://fmys.top/fmys.json' (1692ms)
+  [INVALID] [200] 肥猫影视 -> 'http://肥猫.net/' (3114ms, 25340bytes, not valid config: '2423646b796f686d7a70366f6f346c232407740d225a6583534bd2c7835a')
+  [OK] [200] 高清源(Gitee) -> 'https://gitee.com/yygitee118/hd-source/raw/main/config.gitee.json' (3632ms, 15962bytes, hash=834404cc)
+  [INVALID] [200] 肥猫5 -> 'http://肥猫.net/tv' (7128ms, 25340bytes, not valid config: '2423646b796f686d7a70366f6f346c232407740d225a6583534bd2c7835a')
+  [FAIL] [TimeoutError] 肥猫2 -> 'http://feimao.pro' (8211ms)
+  [INVALID] [200] 肥猫4 -> 'http://hello.肥猫.net' (8818ms, 25404bytes, not valid config: '242338696a79646f766971627565672324014a3e6300af85e3812e5e8395')
+Dropped 15 failed sources entirely: 肥猫2 (network error: TimeoutError), 肥猫3 (invalid content), 寳盒 (network error: HTTPError), 饭太硬1 (invalid content), 饭太硬2 (invalid content), 饭太硬3 (network error: HTTPError), 饭太硬4 (network error: URLError), 饭太硬5 (invalid content), 饭太硬6 (invalid content), 饭太硬江苏郑州 (network error: HTTPError), 肥猫影视 (invalid content), 肥猫4 (invalid content), 肥猫5 (invalid content), 驸马 (network error: HTTPError), 高清源 (network error: HTTPError)
+Result: 4 alive (after content-hash dedup), 15 dropped
+  #1 盒子迷 -> 280ms(CN) [hash=ea4625ca]
+  #2 牛二 -> 298ms(CN) [hash=2b6ed72b]
+  #3 高清源(Gitee) -> 331ms(CN) [hash=834404cc]
+  #4 杰翔 -> 516ms(CN) [hash=02fbe463]
+Generated: download/1/tvbox/source.json (4 alive)
+JSON verified OK: 4 entries, notice 104 chars
+Done in 48.0s
+=== END ===
