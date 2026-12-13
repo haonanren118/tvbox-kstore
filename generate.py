@@ -140,8 +140,11 @@ def url_to_ascii(url):
             return url
         ascii_host = parsed.hostname.encode("idna").decode("ascii")
         port_str = ":" + str(parsed.port) if parsed.port else ""
-        path = quote(parsed.path or "", safe="/")
-        query = "?" + quote(parsed.query, safe="&=") if parsed.query else ""
+        # path 的合法保留字符必须原样保留（RFC 3986 pchar）。jsdelivr 的地址形如
+        # /gh/user/repo@version/file，一旦把 @ 编码成 %40 就返回
+        # 400 Invalid URL: The URL structure is /gh/user/repo@version/file.js
+        path = quote(parsed.path or "", safe="/:@!$&'()*+,;=")
+        query = "?" + quote(parsed.query, safe="=&:@!$'()*+,;/?") if parsed.query else ""
         return "{}://{}{}{}{}".format(parsed.scheme, ascii_host, port_str, path, query)
     except Exception as e:
         log("  [WARN] url_to_ascii failed for {}: {}".format(repr(url), str(e)))
