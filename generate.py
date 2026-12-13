@@ -37,18 +37,18 @@ NOTICE_TEXT = (
 
 CANDIDATE_SOURCES = [
     {"url": "https://tv.菜妮丝.top",                     "name": "杰翔"},
-    {"url": "http://tvbox.王二小放牛娃.top",              "name": "王二小"},
-    {"url": "http://feimao.pro",                          "name": "肥猫2"},
-    {"url": "https://6296.kstore.vip/fm.gif",             "name": "肥猫3"},
+    {"url": "http://tvbox.王二小放牛娃.top",              "name": "牛二"},
+    {"url": "http://feimao.pro",                          "name": "肥猫"},
+    {"url": "https://6296.kstore.vip/fm.gif",             "name": "肥猫影像"},
     {"url": "https://盒子迷.top/禁止贩卖",                 "name": "盒子迷"},
     {"url": "https://gh-proxy.com/https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json", "name": "寳盒"},
-    {"url": "http://www.饭太硬.cc/tv",                    "name": "饭太硬1"},
-    {"url": "http://www.饭太硬.net/tv",                   "name": "饭太硬2"},
-    {"url": "http://www.饭太硬.art/tv",                   "name": "饭太硬3"},
-    {"url": "http://fty.xxooo.cf/tv",                     "name": "饭太硬4"},
-    {"url": "http://fty.888484.xyz/tv",                   "name": "饭太硬5"},
-    {"url": "http://fty.333232.xyz/tv",                   "name": "饭太硬6"},
-    {"url": "https://raw.atomgit.com/xxxooo/fan/blobs/cef5f441c422cffe4852e0fc8b102f9be6d2bb2b/in.bmp", "name": "饭太硬江苏郑州"},
+    {"url": "http://www.饭太硬.cc/tv",                    "name": "饭太硬"},
+    {"url": "http://www.饭太硬.net/tv",                   "name": "饭太硬"},
+    {"url": "http://www.饭太硬.art/tv",                   "name": "饭太硬"},
+    {"url": "http://fty.xxooo.cf/tv",                     "name": "饭太硬"},
+    {"url": "http://fty.888484.xyz/tv",                   "name": "饭太硬"},
+    {"url": "http://fty.333232.xyz/tv",                   "name": "饭太硬"},
+    {"url": "https://raw.atomgit.com/xxxooo/fan/blobs/cef5f441c422cffe4852e0fc8b102f9be6d2bb2b/in.bmp", "name": "饭太硬"},
 ]
 
 TIMEOUT = 8
