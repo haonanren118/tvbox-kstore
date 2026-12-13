@@ -39,7 +39,7 @@ CANDIDATE_SOURCES = [
     {"url": "https://tv.菜妮丝.top",                     "name": "杰翔"},
     {"url": "http://tvbox.王二小放牛娃.top",              "name": "牛二"},
     {"url": "http://feimao.pro",                          "name": "肥猫"},
-    {"url": "https://6296.kstore.vip/fm.gif",             "name": "肥猫影像"},
+    {"url": "https://6296.kstore.vip/fm.gif",             "name": "肥猫"},
     {"url": "https://盒子迷.top/禁止贩卖",                 "name": "盒子迷"},
     {"url": "https://gh-proxy.com/https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json", "name": "寳盒"},
     {"url": "http://www.饭太硬.cc/tv",                    "name": "饭太硬"},
