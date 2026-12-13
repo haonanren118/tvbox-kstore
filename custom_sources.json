@@ -5,11 +5,11 @@
   },
   {
     "url": "http://hello.肥猫.net",
-    "name": "肥猫4"
+    "name": "肥猫备用"
   },
   {
     "url": "http://肥猫.net/tv",
-    "name": "肥猫5"
+    "name": "肥猫镜像"
   },
   {
     "id": "mp6xuz56sqj1",
@@ -29,71 +29,71 @@
     "created_at": "2026-11-03T19:00:00.000Z"
   },
   {
-    "name": "游魂多仓",
+    "name": "游魂",
     "url": "https://www.iyouhun.com/tv/dc"
   },
   {
-    "name": "影用仓库多仓",
+    "name": "影用",
     "url": "http://tv.weidonglong.com/ysc5.json"
   },
   {
-    "name": "bobohome多仓",
+    "name": "波波家",
     "url": "http://bobohome.ignorelist.com:20247/"
   },
   {
-    "name": "yydhj多仓",
+    "name": "悠悠",
     "url": "https://cdn.jsdelivr.net/gh/2124662895/yydhj@mainvhh/2026.json"
   },
   {
-    "name": "xwck多仓",
+    "name": "小窝",
     "url": "https://cdn.jsdelivr.net/gh/yigedashu/xwck@main/xwck.json"
   },
   {
-    "name": "dxzhang456",
+    "name": "鼎新",
     "url": "https://cdn.jsdelivr.net/gh/dxzhang456/mylist@main/jsm.json"
   },
   {
-    "name": "jiushizhe",
+    "name": "采集之王",
     "url": "https://cdn.jsdelivr.net/gh/jiushizhe/daozhang@main/drpy_dzlive6.21/index.json"
   },
   {
-    "name": "zhijiantv",
+    "name": "指尖看世界",
     "url": "https://cdn.jsdelivr.net/gh/zhijiantv/tvbox@main/jk.json"
   },
   {
-    "name": "MyHomeTV",
+    "name": "短剧之家",
     "url": "https://cdn.jsdelivr.net/gh/MyHomeTV/tvbox@main/duanju/duanju.json"
   },
   {
-    "name": "alantang",
+    "name": "兰堂影视",
     "url": "https://cdn.jsdelivr.net/gh/alantang1977/TVBoxOSC@main/api.json"
   },
   {
-    "name": "qist-jsm",
+    "name": "启视影视",
     "url": "https://cdn.jsdelivr.net/gh/qist/tvbox@master/jsm.json"
   },
   {
-    "name": "yw88075",
+    "name": "心魔影视",
     "url": "https://cdn.jsdelivr.net/gh/yw88075/tvbox@main/yw.json"
   },
   {
-    "name": "yydfys",
+    "name": "盘搜之家",
     "url": "https://cdn.jsdelivr.net/gh/yydfys/yydf@main/XYQTVBox/xyq.json"
   },
   {
-    "name": "guot55",
+    "name": "宝盒没宝",
     "url": "https://cdn.jsdelivr.net/gh/guot55/yg@main/pg2/jsm.json"
   },
   {
-    "name": "哈吉米",
+    "name": "有缘再会",
     "url": "https://17264.kstore.space/哈基米.png"
   },
   {
-    "name": "kstore-嗷呜",
+    "name": "嗷呜",
     "url": "https://9763.kstore.vip/aowu.json"
   },
   {
-    "name": "sysh8888",
+    "name": "三石",
     "url": "https://cdn.jsdelivr.net/gh/sysh8888/mao@main/tv/1.json"
   }
 ]
