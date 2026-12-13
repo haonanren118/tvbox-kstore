@@ -32,5 +32,73 @@
     "name": "高清源(Gitee)",
     "url": "https://gitee.com/yygitee118/hd-source/raw/main/config.gitee.json",
     "created_at": "2026-11-03T19:00:00.000Z"
+  },
+  {
+    "name": "游魂多仓",
+    "url": "https://www.iyouhun.com/tv/dc"
+  },
+  {
+    "name": "影用仓库多仓",
+    "url": "http://tv.weidonglong.com/ysc5.json"
+  },
+  {
+    "name": "bobohome多仓",
+    "url": "http://bobohome.ignorelist.com:20247/"
+  },
+  {
+    "name": "yydhj多仓",
+    "url": "https://cdn.jsdelivr.net/gh/2124662895/yydhj@mainvhh/2026.json"
+  },
+  {
+    "name": "xwck多仓",
+    "url": "https://cdn.jsdelivr.net/gh/yigedashu/xwck@main/xwck.json"
+  },
+  {
+    "name": "dxzhang456",
+    "url": "https://cdn.jsdelivr.net/gh/dxzhang456/mylist@main/jsm.json"
+  },
+  {
+    "name": "jiushizhe",
+    "url": "https://cdn.jsdelivr.net/gh/jiushizhe/daozhang@main/drpy_dzlive6.21/index.json"
+  },
+  {
+    "name": "zhijiantv",
+    "url": "https://cdn.jsdelivr.net/gh/zhijiantv/tvbox@main/jk.json"
+  },
+  {
+    "name": "MyHomeTV",
+    "url": "https://cdn.jsdelivr.net/gh/MyHomeTV/tvbox@main/duanju/duanju.json"
+  },
+  {
+    "name": "alantang",
+    "url": "https://cdn.jsdelivr.net/gh/alantang1977/TVBoxOSC@main/api.json"
+  },
+  {
+    "name": "qist-jsm",
+    "url": "https://cdn.jsdelivr.net/gh/qist/tvbox@master/jsm.json"
+  },
+  {
+    "name": "yw88075",
+    "url": "https://cdn.jsdelivr.net/gh/yw88075/tvbox@main/yw.json"
+  },
+  {
+    "name": "yydfys",
+    "url": "https://cdn.jsdelivr.net/gh/yydfys/yydf@main/XYQTVBox/xyq.json"
+  },
+  {
+    "name": "guot55",
+    "url": "https://cdn.jsdelivr.net/gh/guot55/yg@main/pg2/jsm.json"
+  },
+  {
+    "name": "哈吉米",
+    "url": "https://17264.kstore.space/哈基米.png"
+  },
+  {
+    "name": "kstore-嗷呜",
+    "url": "https://9763.kstore.vip/aowu.json"
+  },
+  {
+    "name": "sysh8888",
+    "url": "https://cdn.jsdelivr.net/gh/sysh8888/mao@main/tv/1.json"
   }
 ]
