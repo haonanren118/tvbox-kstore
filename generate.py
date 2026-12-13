@@ -1,6 +1,10 @@
 import sys
 import os
 import json
+import re
+import zlib
+import base64
+import binascii
 import hashlib
 import time
 import concurrent.futures
@@ -54,6 +58,16 @@ CUSTOM_SOURCES_FILE = "custom_sources.json"
 CHINA_SPEED_API = "https://www.pingtest.cn/api/http/"  # 国内测速 API
 # 有效配置必须包含的字段之一（TVBox 配置特征）
 VALID_CONFIG_KEYS = ("sites", "lives", "urls")
+# 图片隐写分发：响应是图片，图里附一段 base64，解码即配置 JSON
+IMAGE_MAGIC = (b"\xff\xd8\xff", b"GIF87a", b"GIF89a", b"BM", b"\x89PNG")
+B64_RUN_RE = re.compile(rb"[A-Za-z0-9+/]{200,}={0,2}")
+# hex 分发：响应是十六进制串，解码后可能是 JSON / zlib / gzip / 密文
+HEX_ONLY_RE = re.compile(rb"[0-9a-fA-F]+")
+WHITESPACE_RE = re.compile(rb"\s+")
+# 宽松解析：部分源在 JSON 里用 // 注释掉整行站点（TVBox 的 Gson 宽松模式能读，
+# 标准 json.loads 会直接报错），只删行首 // 注释，不动字符串内的地址
+COMMENT_LINE_RE = re.compile(r"(?m)^\s*//.*$")
+TRAILING_COMMA_RE = re.compile(r",\s*([}\]])")
 # ============================================================
 
 
@@ -134,27 +148,94 @@ def url_to_ascii(url):
         return url
 
 
-def config_content_hash(data):
-    """校验响应体是否为有效 TVBox 配置，有效则返回内容 MD5，否则返回 None。
+def _parse_config(raw):
+    """raw 若是含 sites/lives/urls 的 JSON dict，返回该 dict，否则 None
 
-    有效标准：能 json.loads 为 dict，且含 sites/lives/urls 之一。
-    返回内容哈希用于后续同源镜像去重。
+    标准 json 解析失败时，按 TVBox 客户端（Gson 宽松模式）的宽容度再试一次：
+    去掉行首 // 注释与尾部多余逗号。
     """
+    text = raw.decode("utf-8", "replace")
+    for candidate in (text, TRAILING_COMMA_RE.sub(r"\1", COMMENT_LINE_RE.sub("", text))):
+        try:
+            obj = json.loads(candidate)
+        except Exception:
+            continue
+        if isinstance(obj, dict) and any(k in obj for k in VALID_CONFIG_KEYS):
+            return obj
+    return None
+
+
+def _unwrap_image(data):
+    """图片隐写：从图片字节里抽最长 base64 段解码。返回配置字节或 None"""
+    runs = sorted(set(B64_RUN_RE.findall(data)), key=len, reverse=True)[:5]
+    for run in runs:
+        try:
+            raw = base64.b64decode(run + b"=" * (-len(run) % 4))
+        except Exception:
+            continue
+        if _parse_config(raw) is not None:
+            return raw
+    return None
+
+
+def _unwrap_hex(data):
+    """hex 分发：解码后依次试 JSON / zlib / gzip / raw-deflate。返回配置字节或 None"""
+    body = WHITESPACE_RE.sub(b"", data)
     try:
-        obj = json.loads(data.decode("utf-8", "replace"))
-        if not isinstance(obj, dict):
-            return None
-        if not any(k in obj for k in VALID_CONFIG_KEYS):
-            return None
-        return hashlib.md5(data).hexdigest()
+        raw = binascii.unhexlify(body)
     except Exception:
         return None
+    if _parse_config(raw) is not None:
+        return raw
+    for wbits in (zlib.MAX_WBITS, 16 + zlib.MAX_WBITS, -zlib.MAX_WBITS):
+        try:
+            out = zlib.decompress(raw, wbits)
+        except Exception:
+            continue
+        if _parse_config(out) is not None:
+            return out
+    return None
+
+
+def _looks_like_hex(data):
+    body = WHITESPACE_RE.sub(b"", data)
+    return len(body) >= 64 and len(body) % 2 == 0 and HEX_ONLY_RE.fullmatch(body) is not None
+
+
+def config_content_hash(data):
+    """校验响应体是否为有效 TVBox 配置，返回 (内容 MD5, 格式标签)；无效时 MD5 为 None。
+
+    有效标准：能 json.loads 为 dict，且含 sites/lives/urls 之一。
+    额外支持两种常见伪装分发（内容仍然是同一份配置）：
+      - 图片隐写：JPEG/GIF/PNG/BMP 响应里附一段 base64，解码即配置（饭太硬、肥猫3 等）
+      - hex 串：十六进制编码的 JSON，或 zlib/gzip 压缩后的 JSON
+    哈希按「解码后的配置字节」计算，图片/hex 源与纯 JSON 源可互相去重。
+
+    返回的格式标签：json / image / hex / image_no_config / encrypted / not_config
+    """
+    if _parse_config(data) is not None:
+        return hashlib.md5(data).hexdigest(), "json"
+
+    if data.startswith(IMAGE_MAGIC):
+        payload = _unwrap_image(data)
+        if payload is None:
+            return None, "image_no_config"
+        return hashlib.md5(payload).hexdigest(), "image"
+
+    if _looks_like_hex(data):
+        payload = _unwrap_hex(data)
+        if payload is None:
+            # 十六进制但解不出配置 —— 密文（实测熵 7.99 bits/byte，无密钥不可解）
+            return None, "encrypted"
+        return hashlib.md5(payload).hexdigest(), "hex"
+
+    return None, "not_config"
 
 
 def check_url_alive(item):
-    """HTTP 内容校验：响应必须是有效 TVBox 配置（JSON + 关键字段）才算存活。
+    """HTTP 内容校验：响应必须是有效 TVBox 配置（JSON / 图片隐写 / hex）才算存活。
 
-    同时返回响应内容哈希，用于同源镜像去重。
+    同时返回配置内容哈希，用于同源镜像去重。
     """
     url = item["url"]
     name = item["name"]
@@ -172,17 +253,21 @@ def check_url_alive(item):
         resp.close()
 
         ms = int((time.time() - t0) * 1000)
-        content_hash = config_content_hash(data)
+        content_hash, fmt = config_content_hash(data)
 
         if content_hash is not None:
-            log("  [OK] [{}] {} -> {} ({}ms, {}bytes, hash={})".format(
-                status, name, repr(url), ms, len(data), content_hash[:8]))
+            log("  [OK] [{}] {} -> {} ({}ms, {}bytes, {}, hash={})".format(
+                status, name, repr(url), ms, len(data), fmt, content_hash[:8]))
             return item, True, str(status), ms, content_hash
         else:
-            # 返回 200 但内容为 HTML/图片/广告/空 —— 伪源，判死
+            # 200 但内容不是配置：加密密文单独标注，其余为 HTML/广告/空响应
+            if fmt == "encrypted":
+                log("  [ENCRYPTED] [{}] {} -> {} ({}ms, {}bytes, hex 密文，无密钥不可验证)".format(
+                    status, name, repr(url), ms, len(data)))
+                return item, False, "encrypted_unverified", ms, None
             head = data[:60].decode("utf-8", "replace").replace("\n", " ").replace("\r", " ")
-            log("  [INVALID] [{}] {} -> {} ({}ms, {}bytes, not valid config: {})".format(
-                status, name, repr(url), ms, len(data), repr(head)))
+            log("  [INVALID] [{}] {} -> {} ({}ms, {}bytes, {}, not valid config: {})".format(
+                status, name, repr(url), ms, len(data), fmt, repr(head)))
             return item, False, "invalid_content", ms, None
     except Exception as e:
         ms = int((time.time() - t0) * 1000)
@@ -195,9 +280,10 @@ def check_all_sources(sources, china_speed_map=None):
     """检测所有线路的内容有效性。
 
     策略（修复后）：
-    - 所有线路（含国内测速成功的）都必须经过内容校验，伪源（HTML/图片/广告）一律判死
+    - 所有线路（含国内测速成功的）都必须经过内容校验；HTML/广告/空响应判死，
+      图片隐写与 hex 分发解码出配置后同样算有效
     - 国内测速结果仅用于排序加权，不再直接决定存活
-    - 存活线路按响应内容 MD5 去重，同源镜像只保留延迟最低者
+    - 存活线路按配置内容 MD5 去重，同源镜像只保留延迟最低者
     """
     log("Phase 2: content validation for {} sources...".format(len(sources)))
 
@@ -235,8 +321,13 @@ def check_all_sources(sources, china_speed_map=None):
             rank_ms = china_ms if china_ms is not None else ms
             alive_with_hash.append((item, rank_ms, content_hash, china_ms))
         else:
-            # 所有失败源（内容伪源 + 网络故障）一律剔除，不写入配置
-            reason = "invalid content" if status == "invalid_content" else "network error: " + str(status)
+            # 所有失败源（内容伪源 + 加密密文 + 网络故障）一律剔除，不写入配置
+            if status == "invalid_content":
+                reason = "invalid content"
+            elif status == "encrypted_unverified":
+                reason = "encrypted, can't verify"
+            else:
+                reason = "network error: " + str(status)
             dropped.append("{} ({})".format(item["name"], reason))
     if dropped:
         log("Dropped {} failed sources entirely: {}".format(
