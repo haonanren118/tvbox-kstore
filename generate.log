@@ -52084,3 +52084,113 @@ Generated: download/1/tvbox/source.json (26 alive)
 JSON verified OK: 26 entries, notice 104 chars
 Done in 35.5s
 === END ===
+=== generate.py START ===
+Timestamp: 2026-12-21 13:46:58
+Python 3.11
+Loaded 23 custom sources from custom_sources.json
+Total sources: 35 (built-in: 12, custom: 23)
+Phase 1: China speed test for 35 sources...
+  [CHINA] 杰翔 -> 470ms
+  [CHINA] 牛二 -> 321ms
+  [CHINA] 肥猫影像 -> 315ms
+  [CHINA] 盒子迷 -> 1281ms
+  [CHINA] 寳盒 -> 291ms
+  [CHINA] 饭太硬 -> 21ms
+  [CHINA] 饭太硬 -> 23ms
+  [CHINA] 饭太硬 -> 132ms
+  [CHINA] 饭太硬 -> N/A (API failed, will use fallback)
+  [CHINA] 饭太硬 -> 21ms
+  [CHINA] 饭太硬 -> 369ms
+  [CHINA] 饭太硬 -> 310ms
+  [CHINA] 肥猫影视 -> 140ms
+  [CHINA] 肥猫备用 -> 141ms
+  [CHINA] 肥猫镜像 -> 140ms
+  [CHINA] 牛二 -> 329ms
+  [CHINA] 驸马 -> 80ms
+  [CHINA] 高清源 -> 53ms
+  [CHINA] 游魂 -> 446ms
+  [CHINA] 影用 -> 155ms
+  [CHINA] 波波家 -> 87ms
+  [CHINA] 悠悠 -> 51ms
+  [CHINA] 小窝 -> 52ms
+  [CHINA] 鼎新 -> 355ms
+  [CHINA] 采集之王 -> 782ms
+  [CHINA] 指尖看世界 -> 561ms
+  [CHINA] 短剧之家 -> 592ms
+  [CHINA] 兰堂影视 -> 50ms
+  [CHINA] 启视影视 -> 50ms
+  [CHINA] 心魔影视 -> 87ms
+  [CHINA] 盘搜之家 -> 49ms
+  [CHINA] 宝盒没宝 -> 51ms
+  [CHINA] 有缘再会 -> 349ms
+  [CHINA] 嗷呜 -> 330ms
+  [CHINA] 三石 -> 50ms
+China speed test done: 28/35 sources got CN latency
+Phase 2: content validation for 35 sources...
+  [OK] [200] 寳盒 -> 'https://gh-proxy.com/https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json' (118ms, 31134bytes, json, hash=9a9d9824)
+  [FAIL] [URLError] 饭太硬 -> 'http://fty.xxooo.cf/tv' (162ms)
+  [OK] [200] 杰翔 -> 'https://tv.菜妮丝.top' (260ms, 16013bytes, json, hash=02fbe463)
+  [OK] [200] 饭太硬 -> 'http://fty.888484.xyz/tv' (329ms, 18351bytes, image, hash=c4eb4c36)
+  [OK] [200] 饭太硬 -> 'http://www.饭太硬.cc/tv' (403ms, 18351bytes, image, hash=c4eb4c36)
+  [OK] [200] 肥猫影像 -> 'https://6296.kstore.vip/fm.gif' (683ms, 380035bytes, image, hash=2f04842f)
+  [OK] [200] 盒子迷 -> 'https://盒子迷.top/禁止贩卖' (717ms, 13291bytes, json, hash=ea4625ca)
+  [OK] [200] 饭太硬 -> 'http://www.饭太硬.net/tv' (730ms, 18351bytes, image, hash=c4eb4c36)
+  [OK] [200] 饭太硬 -> 'http://fty.333232.xyz/tv' (688ms, 18351bytes, image, hash=c4eb4c36)
+  [OK] [200] 肥猫镜像 -> 'http://肥猫.net/tv' (414ms, 19129bytes, json, hash=0d119cce)
+  [OK] [200] 高清源 -> 'https://cdn.jsdelivr.net/gh/haonanren118/hd-source@main/config.jsdelivr.json' (147ms, 24437bytes, json, hash=04fe9e3c)
+  [OK] [200] 牛二 -> 'https://9280.kstore.vip/wex.json' (489ms, 33846bytes, json, hash=6cfeeed9)
+  [OK] [200] 肥猫备用 -> 'http://hello.肥猫.net' (890ms, 19053bytes, json, hash=b90524d7)
+  [OK] [200] 小窝 -> 'https://cdn.jsdelivr.net/gh/yigedashu/xwck@main/xwck.json' (56ms, 1716bytes, json, hash=90eb858a)
+  [OK] [200] 悠悠 -> 'https://cdn.jsdelivr.net/gh/2124662895/yydhj@mainvhh/2026.json' (126ms, 2722bytes, json, hash=d95381f0)
+  [FAIL] [HTTPError] 饭太硬 -> 'https://raw.atomgit.com/xxxooo/fan/blobs/cef5f441c422cffe4852e0fc8b102f9be6d2bb2b/in.bmp' (1172ms)
+  [OK] [200] 指尖看世界 -> 'https://cdn.jsdelivr.net/gh/zhijiantv/tvbox@main/jk.json' (70ms, 97777bytes, json, hash=268b63bd)
+  [OK] [200] 牛二 -> 'http://tvbox.王二小放牛娃.top' (1436ms, 33846bytes, json, hash=6cfeeed9)
+  [OK] [200] 采集之王 -> 'https://cdn.jsdelivr.net/gh/jiushizhe/daozhang@main/drpy_dzlive6.21/index.json' (128ms, 107476bytes, json, hash=25e14d30)
+  [OK] [200] 启视影视 -> 'https://cdn.jsdelivr.net/gh/qist/tvbox@master/jsm.json' (54ms, 41680bytes, json, hash=8fce13d4)
+  [OK] [200] 短剧之家 -> 'https://cdn.jsdelivr.net/gh/MyHomeTV/tvbox@main/duanju/duanju.json' (125ms, 74807bytes, json, hash=cac75b67)
+  [OK] [200] 兰堂影视 -> 'https://cdn.jsdelivr.net/gh/alantang1977/TVBoxOSC@main/api.json' (108ms, 69099bytes, json, hash=e99e6f06)
+  [OK] [200] 鼎新 -> 'https://cdn.jsdelivr.net/gh/dxzhang456/mylist@main/jsm.json' (273ms, 61908bytes, json, hash=43289b9f)
+  [OK] [200] 影用 -> 'http://tv.weidonglong.com/ysc5.json' (815ms, 3148bytes, json, hash=fe892448)
+  [OK] [200] 心魔影视 -> 'https://cdn.jsdelivr.net/gh/yw88075/tvbox@main/yw.json' (258ms, 46130bytes, json, hash=bb3545b0)
+  [OK] [200] 肥猫影视 -> 'http://肥猫.net/' (1512ms, 19129bytes, json, hash=0d119cce)
+  [OK] [200] 三石 -> 'https://cdn.jsdelivr.net/gh/sysh8888/mao@main/tv/1.json' (67ms, 38895bytes, json, hash=517015bc)
+  [OK] [200] 宝盒没宝 -> 'https://cdn.jsdelivr.net/gh/guot55/yg@main/pg2/jsm.json' (361ms, 29188bytes, json, hash=64413dce)
+  [OK] [200] 有缘再会 -> 'https://17264.kstore.space/哈基米.png' (411ms, 59960bytes, json, hash=83bbd5df)
+  [OK] [200] 嗷呜 -> 'https://9763.kstore.vip/aowu.json' (340ms, 15131bytes, json, hash=49eaa6df)
+  [OK] [200] 盘搜之家 -> 'https://cdn.jsdelivr.net/gh/yydfys/yydf@main/XYQTVBox/xyq.json' (671ms, 84773bytes, json, hash=05380eb4)
+  [FAIL] [HTTPError] 驸马 -> 'http://fmys.top/fmys.json' (1537ms)
+  [OK] [200] 波波家 -> 'http://bobohome.ignorelist.com:20247/' (1621ms, 1600bytes, json, hash=0ce07848)
+  [OK] [200] 游魂 -> 'https://www.iyouhun.com/tv/dc' (1818ms, 1670bytes, json, hash=bff2514f)
+  [OK] [200] 饭太硬 -> 'http://www.饭太硬.art/tv' (8568ms, 18351bytes, image, hash=c4eb4c36)
+Dropped 3 failed sources entirely: 饭太硬 (network error: URLError), 饭太硬 (network error: HTTPError), 驸马 (network error: HTTPError)
+Result: 26 alive (after content-hash dedup), 3 dropped
+  #1 盘搜之家 -> 49ms(CN) [hash=05380eb4]
+  #2 兰堂影视 -> 50ms(CN) [hash=e99e6f06]
+  #3 启视影视 -> 50ms(CN) [hash=8fce13d4]
+  #4 三石 -> 50ms(CN) [hash=517015bc]
+  #5 悠悠 -> 51ms(CN) [hash=d95381f0]
+  #6 宝盒没宝 -> 51ms(CN) [hash=64413dce]
+  #7 小窝 -> 52ms(CN) [hash=90eb858a]
+  #8 高清源 -> 53ms(CN) [hash=04fe9e3c]
+  #9 波波家 -> 87ms(CN) [hash=0ce07848]
+  #10 心魔影视 -> 87ms(CN) [hash=bb3545b0]
+  #11 肥猫影视 -> 140ms(CN) [hash=0d119cce]
+  #12 肥猫备用 -> 141ms(CN) [hash=b90524d7]
+  #13 影用 -> 155ms(CN) [hash=fe892448]
+  #14 寳盒 -> 291ms(CN) [hash=9a9d9824]
+  #15 饭太硬 -> 310ms(CN) [hash=c4eb4c36]
+  #16 肥猫影像 -> 315ms(CN) [hash=2f04842f]
+  #17 牛二 -> 329ms(CN) [hash=6cfeeed9]
+  #18 嗷呜 -> 330ms(CN) [hash=49eaa6df]
+  #19 有缘再会 -> 349ms(CN) [hash=83bbd5df]
+  #20 鼎新 -> 355ms(CN) [hash=43289b9f]
+  #21 游魂 -> 446ms(CN) [hash=bff2514f]
+  #22 杰翔 -> 470ms(CN) [hash=02fbe463]
+  #23 指尖看世界 -> 561ms(CN) [hash=268b63bd]
+  #24 短剧之家 -> 592ms(CN) [hash=cac75b67]
+  #25 采集之王 -> 782ms(CN) [hash=25e14d30]
+  #26 盒子迷 -> 1281ms(CN) [hash=ea4625ca]
+Generated: download/1/tvbox/source.json (26 alive)
+JSON verified OK: 26 entries, notice 104 chars
+Done in 46.8s
+=== END ===
